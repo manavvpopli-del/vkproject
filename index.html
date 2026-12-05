@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="az" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azercell Config V1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bakcell: {
+                            red: '#E11D48',
+                            magenta: '#D90429',
+                            glow: '#FB7185'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#09090B] text-zinc-100 font-sans min-h-screen flex items-center justify-center p-4 relative overflow-hidden selection:bg-rose-500/30 selection:text-rose-200">
+
+    <!-- Arxa fon üçün zərif Bakcell qırmızı/magenta işıq effekti -->
+    <div class="pointer-events-none fixed inset-0 flex items-center justify-center">
+        <div class="w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] bg-gradient-to-tr from-rose-600/20 via-fuchsia-600/10 to-transparent rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Əsas Mərkəzləşdirilmiş Kart -->
+    <main class="relative z-10 w-full max-w-md bg-zinc-900/80 backdrop-blur-xl border border-zinc-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/60">
+        
+        <!-- Üst Loqo / Brend Başlığı -->
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-600 to-pink-600 flex items-center justify-center shadow-lg shadow-rose-600/30">
+                    <!-- Wi-Fi / İnternet İkonu -->
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Azercell</span>
+                    <p class="text-xs text-zinc-400">Modification</p>
+                </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-zinc-800/90 text-zinc-300 border border-zinc-700/60">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                Server • EU
+            </span>
+        </div>
+
+        <!-- Başlıq və Açıqlama -->
+        <div class="text-center mb-8">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-3">
+                Azercell Config V1
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                2 cihazla limitlidir.
+            </p>
+        </div>
+
+        <!-- Aktivləşdirmə Düyməsi -->
+        <button 
+            id="activateBtn"
+            type="button"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 active:scale-[0.98] text-white font-semibold text-base shadow-lg shadow-rose-600/30 transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 focus:ring-offset-zinc-900"
+        >
+            <span>Aktivləşdir</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+        </button>
+
+        <!-- Alt Məlumat -->
+        <p class="mt-6 text-center text-xs text-zinc-500">
+            * Paket şərtlərinə əsasən maksimum qoşulma limiti tətbiq olunur.
+        </p>
+    </main>
+
+    <!-- Bildiriş Modalı (2 cihaz limiti dolub) -->
+    <div 
+        id="limitModal" 
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity duration-200"
+        role="dialog" 
+        aria-modal="true" 
+        aria-labelledby="modalTitle"
+    >
+        <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-2xl transform transition-all duration-200 scale-95 opacity-0" id="modalContent">
+            <!-- Xəbərdarlıq İkonu -->
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+
+            <!-- Modal Başlığı və Mesajı -->
+            <h2 id="modalTitle" class="text-lg font-bold text-white text-center mb-2">
+                Limit Dolub
+            </h2>
+            <p class="text-sm text-zinc-300 text-center leading-relaxed mb-6">
+                2 cihaz limiti dolub. Yeni cihaz qoşmaq mümkün deyil.
+            </p>
+
+            <!-- Bağlama Düyməsi -->
+            <button 
+                id="closeModalBtn"
+                type="button"
+                class="w-full py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] text-white font-medium text-sm transition-all duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-zinc-600"
+            >
+                Bağla
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Elementlərin seçilməsi
+        const activateBtn = document.getElementById('activateBtn');
+        const limitModal = document.getElementById('limitModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        // Modalı açan funksiya
+        function openModal() {
+            limitModal.classList.remove('hidden');
+            limitModal.classList.add('flex');
+            // Animasiya üçün kiçik gecikmə
+            requestAnimationFrame(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        // Modalı bağlayan funksiya
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                limitModal.classList.remove('flex');
+                limitModal.classList.add('hidden');
+            }, 150);
+        }
+
+        // Düyməyə kliklədikdə modalı göstər
+        activateBtn.addEventListener('click', openModal);
+
+        // Bağla düyməsinə kliklədikdə modalı bağla
+        closeModalBtn.addEventListener('click', closeModal);
+
+        // Modalın kənarına kliklədikdə bağla
+        limitModal.addEventListener('click', (e) => {
+            if (e.target === limitModal) {
+                closeModal();
+            }
+        });
+
+        // Escape düyməsi ilə bağla
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !limitModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
